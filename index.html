@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadra Bela Vista V3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #050507;
+            --surface: #0e0e12;
+            --surface-2: #16161c;
+            --border: rgba(255, 255, 255, 0.1);
+            --gold: #f5c542;
+            --gold-dim: rgba(245, 197, 66, 0.18);
+            --platinum: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-black);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .font-sport {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Floating #10 Jerseys Background */
+        .jersey-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-jersey {
+            position: absolute;
+            opacity: 0.08;
+            filter: drop-shadow(0 0 18px rgba(245, 197, 66, 0.25));
+            animation: floatJersey linear infinite;
+        }
+
+        @keyframes floatJersey {
+            0% {
+                transform: translateY(110vh) rotate(-8deg) scale(0.9);
+                opacity: 0;
+            }
+            15% { opacity: 0.1; }
+            85% { opacity: 0.1; }
+            100% {
+                transform: translateY(-25vh) rotate(10deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* Luxury Black Glass Cards */
+        .glass-dark {
+            background: linear-gradient(145deg, rgba(20, 20, 26, 0.92), rgba(8, 8, 11, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #fff6d6 0%, #f5c542 48%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f5c542, #d4a017);
+            color: #050507;
+            box-shadow: 0 10px 30px rgba(245, 197, 66, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(245, 197, 66, 0.42);
+            filter: brightness(1.06);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.97);
+        }
+
+        .btn-dark {
+            background: linear-gradient(145deg, #1b1b22, #0d0d11);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f3f4f6;
+            transition: all 0.18s ease;
+        }
+
+        .btn-dark:hover {
+            border-color: rgba(245, 197, 66, 0.55);
+            background: linear-gradient(145deg, #23232c, #121217);
+        }
+
+        /* Rarity styles */
+        .rarity-icon {
+            border: 1.5px solid #f5c542;
+            box-shadow: 0 0 28px rgba(245, 197, 66, 0.28), inset 0 0 30px rgba(245, 197, 66, 0.08);
+        }
+        .rarity-elite {
+            border: 1.5px solid #c084fc;
+            box-shadow: 0 0 22px rgba(192, 132, 252, 0.22);
+        }
+        .rarity-good {
+            border: 1.5px solid #60a5fa;
+            box-shadow: 0 0 18px rgba(96, 165, 250, 0.16);
+        }
+        .rarity-common {
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+        }
+
+        /* Vertical All-Black Futsal Court */
+        .court-black {
+            position: relative;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.035) 0%, transparent 65%),
+                linear-gradient(180deg, #09090d 0%, #111118 50%, #09090d 100%);
+            border: 2px solid rgba(245, 197, 66, 0.38);
+            box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.92), 0 18px 40px rgba(0, 0, 0, 0.72);
+        }
+
+        .court-line {
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Roulette spin effect for drawn card */
+        @keyframes rouletteSpin {
+            0% { transform: scale(0.96); filter: brightness(1.18); }
+            50% { transform: scale(1.01); filter: brightness(0.92); }
+            100% { transform: scale(0.96); filter: brightness(1.18); }
+        }
+
+        .card-spinning {
+            animation: rouletteSpin 0.22s linear infinite;
+            border-color: rgba(245, 197, 66, 0.65) !important;
+            box-shadow: 0 0 28px rgba(245, 197, 66, 0.28) !important;
+        }
+
+        .slot-btn {
+            transition: all 0.2s ease;
+        }
+
+        .slot-btn.compatible {
+            border-color: #f5c542;
+            box-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
+            animation: pulseGold 1.4s infinite;
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Goal Celebration Overlay */
+        @keyframes goalPop {
+            0% { transform: scale(0.35) rotate(-6deg); opacity: 0; }
+            20% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+            35% { transform: scale(0.98) rotate(0deg); }
+            85% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.18); opacity: 0; }
+        }
+
+        .animate-goal {
+            animation: goalPop 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            0% { transform: translateY(16px) scale(0.94); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .animate-reveal {
+            animation: cardReveal 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+    <!-- Background floating #10 jerseys -->
+    <div id="jersey-bg" class="jersey-bg"></div>
+
+    <!-- Custom Toast / Message Box (no alert/confirm) -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl glass-dark border border-amber-400/40 text-sm font-semibold text-amber-200 shadow-2xl max-w-[92vw] text-center"></div>
+
+    <!-- Goal Animation Overlay -->
+    <div id="goal-overlay" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/80 backdrop-blur-sm pointer-events-none px-4">
+        <div class="animate-goal text-center">
+            <div class="text-xs sm:text-sm tracking-[0.45em] uppercase text-amber-300/90 font-bold mb-2">Golaço na Bela Vista</div>
+            <div class="font-display text-6xl sm:text-8xl font-black gold-text drop-shadow-[0_0_35px_rgba(245,197,66,0.55)]">GOL!</div>
+            <div id="goal-scorer-name" class="mt-3 font-sport text-2xl sm:text-4xl font-bold text-white tracking-wider uppercase"></div>
+            <div id="goal-team-name" class="mt-1 text-sm sm:text-base font-semibold text-amber-300"></div>
+        </div>
+    </div>
+
+    <!-- Top Minimal Bar (visible after home) -->
+    <header id="top-bar" class="hidden relative z-20 w-full max-w-4xl mx-auto px-4 pt-4 pb-2 items-center justify-between">
+        <button id="btn-home-nav" class="flex items-center gap-2 text-left group">
+            <span class="w-8 h-8 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center font-sport font-bold text-amber-300 text-sm">10</span>
+            <span class="font-display text-sm sm:text-base font-bold text-white group-hover:text-amber-300 transition">Bela Vista <span class="text-amber-400 text-xs">V3</span></span>
+        </button>
+
+        <div class="flex items-center gap-2">
+            <div id="header-record" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] sm:text-xs font-bold tracking-wide text-zinc-200">
+                0W • 0L
+            </div>
+            <button id="btn-sound" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-sm hover:border-amber-400/40 transition" title="Som">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 pb-10 flex flex-col">
+
+        <!-- ==================== SCREEN 1: CLEAN ALL-BLACK HOME ==================== -->
+        <section id="screen-home" class="flex-1 flex flex-col items-center justify-center text-center py-12 min-h-[90vh]">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] tracking-[0.3em] uppercase text-amber-300/90 mb-8">
+                <span>Edição V3</span>
+                <span class="w-1 h-1 rounded-full bg-amber-400"></span>
+                <span>Online</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight gold-text drop-shadow-[0_0_25px_rgba(245,197,66,0.22)]">
+                Quadra Bela Vista
+            </h1>
+
+            <p class="mt-5 max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed">
+                Monte seu time e chame alguém para jogar contra.
+            </p>
+
+            <!-- Profile Record Badge (shows if player already played) -->
+            <div id="home-profile-card" class="mt-7 px-5 py-2.5 rounded-2xl glass-dark inline-flex items-center gap-4 text-xs sm:text-sm">
+                <span class="text-zinc-400">Seu Perfil:</span>
+                <span class="font-bold text-emerald-400"><span id="home-wins">0</span> Win</span>
+                <span class="text-zinc-600">|</span>
+                <span class="font-bold text-rose-400"><span id="home-losses">0</span> Loser</span>
+            </div>
+
+            <div class="mt-10 flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm">
+                <button id="btn-start" class="btn-gold w-full py-4 rounded-2xl font-sport text-xl tracking-[0.18em] uppercase font-bold">
+                    Iniciar
+                </button>
+                <button id="btn-go-saved" class="hidden btn-dark w-full py-4 rounded-2xl font-sport text-base tracking-[0.14em] uppercase font-bold">
+                    Meu Time Salvo
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: DRAFT (5 PLAYERS, 1 SKIP, NO REPEATS) ==================== -->
+        <section id="screen-draft" class="hidden flex-1 flex-col gap-5 py-3">
+            <!-- Draft Status Bar -->
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <div class="text-[11px] uppercase tracking-[0.25em] text-zinc-500 font-semibold">Draft V3</div>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-white">Monte seu Quinteto</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="draft-progress" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-amber-300">0/5</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                <!-- Left: Drawn Player Card + Skip -->
+                <div class="md:col-span-5 flex flex-col gap-4">
+                    <div id="drawn-card" class="glass-dark rounded-3xl p-6 text-center rarity-common animate-reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="card-rarity" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-white/10 text-zinc-200">Comum</span>
+                            <span id="card-title-badge" class="text-[11px] font-bold uppercase tracking-wider text-amber-300"></span>
+                        </div>
+
+                        <div class="font-sport text-6xl font-bold text-white leading-none" id="card-ovr">--</div>
+                        <div class="text-[10px] tracking-[0.28em] uppercase text-zinc-500 mt-1">Overall</div>
+
+                        <div id="card-name" class="mt-4 font-display text-2xl sm:text-3xl font-bold text-white">---</div>
+
+                        <div id="card-positions" class="mt-3 flex flex-wrap justify-center gap-2"></div>
+
+                        <div id="card-hint" class="mt-4 text-xs text-zinc-400">
+                            Toque em uma posição brilhando na quadra para escalar.
+                        </div>
+                    </div>
+
+                    <!-- Skip Button (Limit: 1 time only) -->
+                    <button id="btn-skip" class="btn-dark w-full py-3.5 px-4 rounded-2xl flex items-center justify-between group">
+                        <span class="font-sport text-base tracking-[0.14em] uppercase font-bold text-amber-300 group-disabled:text-zinc-500">
+                            ↻ Pular Jogador
+                        </span>
+                        <span id="skip-badge" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-xs font-bold text-amber-300">
+                            1/1
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Right: Vertical All-Black Futsal Court -->
+                <div class="md:col-span-7">
+                    <div class="court-black rounded-3xl p-4 sm:p-6 min-h-[540px] sm:min-h-[600px] flex flex-col justify-between relative overflow-hidden">
+                        <!-- Court Markings (realistic futsal proportions) -->
+                        <div class="pointer-events-none absolute inset-3 rounded-2xl border court-line"></div>
+                        <div class="pointer-events-none absolute inset-x-3 top-1/2 border-t court-line"></div>
+                        <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 rounded-full border court-line"></div>
+                        <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-300/60"></div>
+
+                        <!-- Top penalty area & spots -->
+                        <div class="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 w-40 sm:w-48 h-20 rounded-b-full border-x border-b court-line"></div>
+                        <div class="pointer-events-none absolute left-1/2 top-[76px] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white/40"></div>
+                        <div class="pointer-events-none absolute left-1/2 top-[116px] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300/50"></div>
+
+                        <!-- Bottom penalty area & spots -->
+                        <div class="pointer-events-none absolute left-1/2 bottom-3 -translate-x-1/2 w-40 sm:w-48 h-20 rounded-t-full border-x border-t court-line"></div>
+                        <div class="pointer-events-none absolute left-1/2 bottom-[76px] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white/40"></div>
+                        <div class="pointer-events-none absolute left-1/2 bottom-[116px] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-300/50"></div>
+
+                        <!-- PIVO -->
+                        <div class="relative z-10 flex justify-center pt-1">
+                            <button data-role="PIVO" class="slot-btn w-36 sm:w-44 rounded-2xl glass-dark p-3 text-center">
+                                <div class="text-[10px] tracking-[0.22em] uppercase text-amber-300 font-bold">Pivô</div>
+                                <div class="slot-player mt-1 text-sm font-bold text-zinc-400">Vaga aberta</div>
+                            </button>
+                        </div>
+
+                        <!-- ALAS -->
+                        <div class="relative z-10 grid grid-cols-2 gap-3 sm:gap-8 my-10">
+                            <button data-role="ALA_E" class="slot-btn w-full rounded-2xl glass-dark p-3 text-center">
+                                <div class="text-[10px] tracking-[0.22em] uppercase text-amber-300 font-bold">Ala Esq.</div>
+                                <div class="slot-player mt-1 text-sm font-bold text-zinc-400">Vaga aberta</div>
+                            </button>
+                            <button data-role="ALA_D" class="slot-btn w-full rounded-2xl glass-dark p-3 text-center">
+                                <div class="text-[10px] tracking-[0.22em] uppercase text-amber-300 font-bold">Ala Dir.</div>
+                                <div class="slot-player mt-1 text-sm font-bold text-zinc-400">Vaga aberta</div>
+                            </button>
+                        </div>
+
+                        <!-- FIXO -->
+                        <div class="relative z-10 flex justify-center mb-10">
+                            <button data-role="FIXO" class="slot-btn w-36 sm:w-44 rounded-2xl glass-dark p-3 text-center">
+                                <div class="text-[10px] tracking-[0.22em] uppercase text-amber-300 font-bold">Fixo</div>
+                                <div class="slot-player mt-1 text-sm font-bold text-zinc-400">Vaga aberta</div>
+                            </button>
+                        </div>
+
+                        <!-- GK -->
+                        <div class="relative z-10 flex justify-center pb-1">
+                            <button data-role="GK" class="slot-btn w-36 sm:w-44 rounded-2xl glass-dark p-3 text-center">
+                                <div class="text-[10px] tracking-[0.22em] uppercase text-amber-300 font-bold">Goleiro (GK)</div>
+                                <div class="slot-player mt-1 text-sm font-bold text-zinc-400">Vaga aberta</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: SAVED TEAM & ONLINE DUEL HUB ==================== -->
+        <section id="screen-hub" class="hidden flex-1 flex-col gap-5 py-4">
+            <div class="glass-dark rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <div class="text-[11px] uppercase tracking-[0.25em] text-amber-300 font-bold">Time Salvo</div>
+                        <h2 class="font-display text-2xl font-bold text-white">Seu Quinteto</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-widest text-zinc-500">Média</div>
+                            <div id="saved-team-ovr" class="font-sport text-3xl font-bold gold-text leading-none">--</div>
+                        </div>
+                        <button id="btn-redraft" class="btn-dark px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+                            Novo Draft
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Saved Squad List -->
+                <div id="saved-squad-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <!-- Online Duel Card -->
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+                <div>
+                    <div class="text-[11px] uppercase tracking-[0.25em] text-zinc-400 font-bold">Duelo Online</div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Convidar para um Duelo</h3>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                        Crie uma sala para gerar um código, compartilhe o link com seu amigo ou entre no código dele.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="btn-create-room" class="btn-gold py-4 rounded-2xl font-sport text-lg tracking-[0.12em] uppercase font-bold">
+                        Criar Sala Online
+                    </button>
+                    <button id="btn-share-link" class="btn-dark py-4 rounded-2xl font-sport text-base tracking-[0.12em] uppercase font-bold">
+                        Compartilhar Link
+                    </button>
+                </div>
+
+                <!-- Join by Code -->
+                <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+                    <input id="input-room-code" type="text" maxlength="6" placeholder="DIGITE O CÓDIGO (EX: BV4829)" class="flex-1 bg-black/70 border border-white/15 rounded-2xl px-4 py-3.5 text-sm font-bold tracking-[0.2em] uppercase text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-400">
+                    <button id="btn-join-room" class="btn-dark px-6 py-3.5 rounded-2xl font-sport text-base tracking-[0.14em] uppercase font-bold text-amber-300">
+                        Entrar
+                    </button>
+                </div>
+
+                <button id="btn-quick-bot" class="text-xs text-zinc-500 hover:text-amber-300 transition underline underline-offset-4 self-center mt-1">
+                    Ou simular uma partida rápida contra outro time agora
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: ONLINE LOBBY ==================== -->
+        <section id="screen-lobby" class="hidden flex-1 flex-col gap-5 py-4">
+            <div class="glass-dark rounded-3xl p-5 sm:p-6 text-center">
+                <div class="text-[11px] uppercase tracking-[0.28em] text-zinc-400">Código da Sala</div>
+                <div class="mt-2 flex items-center justify-center gap-3">
+                    <span id="lobby-code" class="font-sport text-4xl sm:text-5xl font-bold tracking-[0.2em] gold-text">------</span>
+                    <button id="btn-copy-code" class="btn-dark px-3 py-2 rounded-xl text-xs font-bold uppercase">Copiar</button>
+                </div>
+                <p id="lobby-status" class="mt-3 text-xs sm:text-sm text-amber-300/90">
+                    Aguardando o adversário entrar com o código...
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- My Team Box -->
+                <div class="glass-dark rounded-3xl p-5">
+                    <div class="text-[10px] uppercase tracking-[0.25em] text-amber-300 font-bold mb-2">Seu Time</div>
+                    <input id="input-my-team-name" type="text" maxlength="20" placeholder="Nome do seu time" class="w-full bg-black/70 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-400 mb-3">
+                    <div id="lobby-my-status" class="text-xs font-bold text-zinc-400 mb-3">Não pronto</div>
+                    <div id="lobby-my-players" class="space-y-1.5 text-xs text-zinc-300"></div>
+                </div>
+
+                <!-- Opponent Box -->
+                <div class="glass-dark rounded-3xl p-5">
+                    <div class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 font-bold mb-2">Adversário</div>
+                    <div id="lobby-opp-name" class="font-display text-lg font-bold text-zinc-300 mb-2">Aguardando...</div>
+                    <div id="lobby-opp-status" class="text-xs font-bold text-zinc-500 mb-3">--</div>
+                    <div id="lobby-opp-players" class="space-y-1.5 text-xs text-zinc-400"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="btn-ready" class="btn-gold flex-1 py-4 rounded-2xl font-sport text-xl tracking-[0.14em] uppercase font-bold">
+                    Estou Pronto
+                </button>
+                <button id="btn-leave-lobby" class="btn-dark px-6 py-4 rounded-2xl font-sport text-base tracking-[0.14em] uppercase font-bold">
+                    Sair
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 5: MATCH SIMULATION (2 x 10 MIN) ==================== -->
+        <section id="screen-match" class="hidden flex-1 flex-col gap-5 py-4">
+            <div class="glass-dark rounded-3xl p-5 sm:p-7 text-center">
+                <div id="match-half-label" class="text-[11px] uppercase tracking-[0.3em] text-amber-300 font-bold">1º Tempo</div>
+                <div id="match-clock" class="font-sport text-3xl sm:text-4xl font-bold text-white mt-1">00:00</div>
+
+                <div class="mt-6 grid grid-cols-3 items-center gap-2">
+                    <div>
+                        <div id="match-team-a" class="font-display text-sm sm:text-lg font-bold text-white truncate">Time A</div>
+                        <div id="match-score-a" class="font-sport text-5xl sm:text-6xl font-bold gold-text mt-1">0</div>
+                    </div>
+                    <div class="font-sport text-xl text-zinc-600">VS</div>
+                    <div>
+                        <div id="match-team-b" class="font-display text-sm sm:text-lg font-bold text-white truncate">Time B</div>
+                        <div id="match-score-b" class="font-sport text-5xl sm:text-6xl font-bold text-white mt-1">0</div>
+                    </div>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="mt-6 w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div id="match-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <!-- Live Feed -->
+            <div class="glass-dark rounded-3xl p-5 flex-1">
+                <div class="text-[10px] uppercase tracking-[0.25em] text-zinc-500 font-bold mb-3">Lances da Partida</div>
+                <div id="match-feed" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+            </div>
+
+            <!-- End Match Actions -->
+            <div id="match-end-actions" class="hidden flex-col sm:flex-row gap-3">
+                <button id="btn-back-hub" class="btn-gold flex-1 py-4 rounded-2xl font-sport text-lg tracking-[0.14em] uppercase font-bold">
+                    Voltar para o Time Salvo
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Firebase Realtime Module for Online Duel Rooms -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ============================================================
+        // CONFIGURAÇÃO OPCIONAL PARA GITHUB PAGES (PC x CELULAR)
+        // Se for hospedar no GitHub Pages, crie um projeto grátis no
+        // Firebase Console e cole o firebaseConfig abaixo:
+        // ============================================================
+        const EXTERNAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyC2pijUtrEo7qioqG5Y7r1UwBecLglX9vQ",
+            authDomain: "quadra-bela-vista.firebaseapp.com",
+            projectId: "quadra-bela-vista",
+            storageBucket: "quadra-bela-vista.firebasestorage.app",
+            messagingSenderId: "740459858333",
+            appId: "1:740459858333:web:1dfa94ee3b8ce7eef20774",
+            measurementId: "G-0W1V6NG645"
+        };
+
+        // ============================================================
+        // 1. PLAYER POOL (Fair rarities, NO admin mode, NO repeats)
+        // ============================================================
+        const PLAYERS = [
+            { id: 'renan_prime', name: 'Renan Prime', ovr: 99, title: 'Prime Léo', positions: ['GK'], rarity: 'icon', weight: 1.5 },
+            { id: 'everton', name: 'Everton', ovr: 95, title: 'Perigo', positions: ['GK'], rarity: 'icon', weight: 3 },
+            { id: 'miguel', name: 'Miguel', ovr: 93, title: 'GOAT', positions: ['ALA_E', 'ALA_D', 'PIVO'], rarity: 'icon', weight: 3.5 },
+            { id: 'victor', name: 'Victor', ovr: 90, title: 'Lenda', positions: ['ALA_E', 'ALA_D'], rarity: 'icon', weight: 4.5 },
+            { id: 'italo', name: 'Ítalo', ovr: 89, title: 'Muralha', positions: ['GK'], rarity: 'elite', weight: 6 },
+            { id: 'anthony', name: 'Anthony', ovr: 89, title: 'Liso', positions: ['ALA_E', 'ALA_D'], rarity: 'elite', weight: 6 },
+            { id: 'octavio', name: 'Octávio', ovr: 88, title: 'Supremo', positions: ['ALA_E', 'ALA_D'], rarity: 'elite', weight: 6 },
+            { id: 'choco', name: 'Choco', ovr: 88, title: 'Goleiro', positions: ['GK'], rarity: 'elite', weight: 6.5 },
+            { id: 'robinho', name: 'Robinho', ovr: 87, title: 'Raça', positions: ['FIXO', 'ALA_E', 'ALA_D', 'PIVO'], rarity: 'good', weight: 9 },
+            { id: 'luis_gustavo', name: 'Luís Gustavo', ovr: 86, title: 'Xerife', positions: ['FIXO', 'ALA_E', 'ALA_D', 'PIVO'], rarity: 'good', weight: 9.5 },
+            { id: 'sorriso', name: 'Sorriso', ovr: 85, title: 'Seguro', positions: ['GK'], rarity: 'good', weight: 10 },
+            { id: 'lulinha', name: 'Lulinha', ovr: 84, title: 'Veloz', positions: ['ALA_E', 'ALA_D'], rarity: 'good', weight: 11 },
+            { id: 'diogo', name: 'Diogo', ovr: 82, title: 'Firme', positions: ['FIXO'], rarity: 'good', weight: 12 },
+            { id: 'matheus', name: 'Matheus', ovr: 81, title: 'Ala', positions: ['ALA_E', 'ALA_D'], rarity: 'good', weight: 12 },
+            { id: 'renan', name: 'Renan', ovr: 81, title: 'Guerreiro', positions: ['PIVO', 'FIXO'], rarity: 'good', weight: 12 },
+            { id: 'ryan_bruno', name: 'Ryan Bruno', ovr: 80, title: 'Forte', positions: ['PIVO'], rarity: 'common', weight: 13 },
+            { id: 'walify', name: 'Walify', ovr: 79, title: 'Passe', positions: ['FIXO'], rarity: 'common', weight: 13 },
+            { id: 'tulio', name: 'Túlio', ovr: 78, title: 'Marca', positions: ['FIXO'], rarity: 'common', weight: 14 },
+            { id: 'samir', name: 'Samir', ovr: 78, title: 'Canhão', positions: ['PIVO'], rarity: 'common', weight: 14 },
+            { id: 'natan', name: 'Natan', ovr: 77, title: 'Zaga', positions: ['FIXO'], rarity: 'common', weight: 15 },
+            { id: 'ruan', name: 'Ruan', ovr: 76, title: 'Drible', positions: ['ALA_E', 'ALA_D'], rarity: 'common', weight: 15 },
+            { id: 'vini', name: 'Vini', ovr: 75, title: 'Sprint', positions: ['ALA_E', 'ALA_D'], rarity: 'common', weight: 16 },
+            { id: 'joao_negao', name: 'João Negão', ovr: 68, title: 'Esforço', positions: ['PIVO', 'FIXO'], rarity: 'common', weight: 16 },
+            { id: 'tutu', name: 'Tutu', ovr: 65, title: 'Resenha', positions: ['ALA_E', 'ALA_D', 'FIXO', 'PIVO'], rarity: 'common', weight: 16 }
+        ];
+
+        const ROLE_LABELS = {
+            GK: 'GK',
+            FIXO: 'FIXO',
+            ALA_E: 'ALA ESQ',
+            ALA_D: 'ALA DIR',
+            PIVO: 'PIVÔ'
+        };
+
+        // ============================================================
+        // 2. STATE & SOUND
+        // ============================================================
+        let soundOn = true;
+        let squad = { GK: null, FIXO: null, ALA_E: null, ALA_D: null, PIVO: null };
+        let seenPlayerIds = new Set(); // NO REPEATS at all inside a draft
+        let currentDrawn = null;
+        let isSpinning = false;
+        let skipsLeft = 1; // Only 1 skip per draft
+
+        // Saved profile (in-memory + cloud sync when available)
+        let profile = {
+            wins: 0,
+            losses: 0,
+            teamName: 'Bela Vista FC',
+            savedSquad: null
+        };
+
+        // Firebase state
+        let app = null, db = null, auth = null, user = null;
+        let firebaseReadyPromise = null;
+        const appId = 'quadra-bela-vista';
+        let activeRoomCode = null;
+        let activeRoleInRoom = null; // 'host' or 'guest'
+        let roomUnsub = null;
+        let matchStartedForRoom = null;
+        let profileUnsub = null;
+
+        async function initAudio() {
+            if (!soundOn) return;
+            try { if (Tone.context.state !== 'running') await Tone.start(); } catch (e) {}
+        }
+
+        function playSfx(type) {
+            if (!soundOn) return;
+            try {
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'tick') synth.triggerAttackRelease('A4', '0.03');
+                if (type === 'pick') synth.triggerAttackRelease('C5', '0.09');
+                if (type === 'skip') synth.triggerAttackRelease('E4', '0.12');
+                if (type === 'goal') {
+                    synth.triggerAttackRelease('C5', '0.12');
+                    setTimeout(() => synth.triggerAttackRelease('E5', '0.12'), 110);
+                    setTimeout(() => synth.triggerAttackRelease('G5', '0.3'), 220);
+                }
+                if (type === 'win') {
+                    ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => setTimeout(() => synth.triggerAttackRelease(n, '0.18'), i * 110));
+                }
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // 3. FLOATING #10 JERSEYS BACKGROUND
+        // ============================================================
+        function createFloatingJerseys() {
+            const container = document.getElementById('jersey-bg');
+            if (!container) return;
+            container.innerHTML = '';
+            const count = 11;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-jersey';
+                const left = Math.random() * 94;
+                const size = 64 + Math.random() * 68;
+                const dur = 16 + Math.random() * 14;
+                const delay = -Math.random() * 22;
+                el.style.left = `${left}%`;
+                el.style.width = `${size}px`;
+                el.style.animationDuration = `${dur}s`;
+                el.style.animationDelay = `${delay}s`;
+                el.innerHTML = `
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M36 16L18 28L6 48L24 58L32 45V106H88V45L96 58L114 48L102 28L84 16L72 26H48L36 16Z"
+                              fill="#0d0d12" stroke="#f5c542" stroke-width="2.2"/>
+                        <text x="60" y="76" text-anchor="middle" fill="#f5c542" font-family="Oswald, sans-serif" font-weight="700" font-size="38">10</text>
+                    </svg>
+                `;
+                container.appendChild(el);
+            }
+        }
+
+        // ============================================================
+        // 4. UI HELPERS
+        // ============================================================
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+        }
+
+        function showScreen(id) {
+            ['screen-home', 'screen-draft', 'screen-hub', 'screen-lobby', 'screen-match'].forEach(s => {
+                const el = document.getElementById(s);
+                if (el) el.classList.add('hidden');
+                if (el) el.classList.remove('flex');
+            });
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('flex');
+            }
+            const topBar = document.getElementById('top-bar');
+            if (id === 'screen-home') {
+                topBar.classList.add('hidden');
+                topBar.classList.remove('flex');
+            } else {
+                topBar.classList.remove('hidden');
+                topBar.classList.add('flex');
+            }
+            updateProfileUI();
+        }
+
+        function updateProfileUI() {
+            document.getElementById('home-wins').textContent = profile.wins;
+            document.getElementById('home-losses').textContent = profile.losses;
+            document.getElementById('header-record').textContent = `${profile.wins}W • ${profile.losses}L`;
+            const savedBtn = document.getElementById('btn-go-saved');
+            if (profile.savedSquad) savedBtn.classList.remove('hidden');
+            else savedBtn.classList.add('hidden');
+        }
+
+        function getOpenRoles() {
+            return Object.keys(squad).filter(r => !squad[r]);
+        }
+
+        function computeAverage(sq) {
+            const vals = Object.values(sq).filter(Boolean);
+            if (!vals.length) return 0;
+            return Math.round(vals.reduce((sum, p) => sum + p.ovr, 0) / vals.length);
+        }
+
+        // ============================================================
+        // 5. DRAFT LOGIC (NO REPEATS, 1 SKIP, HARDER FOR HIGH OVR)
+        // ============================================================
+        function startNewDraft() {
+            squad = { GK: null, FIXO: null, ALA_E: null, ALA_D: null, PIVO: null };
+            seenPlayerIds = new Set();
+            skipsLeft = 1;
+            updateSkipUI();
+            renderCourt();
+            showScreen('screen-draft');
+            drawNextPlayer();
+        }
+
+        function updateSkipUI() {
+            const btn = document.getElementById('btn-skip');
+            const badge = document.getElementById('skip-badge');
+            badge.textContent = `${skipsLeft}/1`;
+            if (skipsLeft <= 0 || isSpinning) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                if (skipsLeft <= 0) badge.classList.replace('text-amber-300', 'text-zinc-500');
+            } else {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                badge.classList.replace('text-zinc-500', 'text-amber-300');
+            }
+        }
+
+        function drawNextPlayer() {
+            const openRoles = getOpenRoles();
+            if (!openRoles.length) {
+                finishDraft();
+                return;
+            }
+
+            // Filter players who can fit at least one open role and NEVER appeared before
+            const candidates = PLAYERS.filter(p =>
+                !seenPlayerIds.has(p.id) &&
+                p.positions.some(pos => openRoles.includes(pos))
+            );
+
+            // Fallback (rare) if all unique fitting players were seen
+            const pool = candidates.length
+                ? candidates
+                : PLAYERS.filter(p => p.positions.some(pos => openRoles.includes(pos)));
+
+            const totalWeight = pool.reduce((sum, p) => sum + p.weight, 0);
+            let r = Math.random() * totalWeight;
+            let chosen = pool[0];
+            for (const p of pool) {
+                r -= p.weight;
+                if (r <= 0) { chosen = p; break; }
+            }
+
+            // Animated Roulette Spin
+            isSpinning = true;
+            currentDrawn = null;
+            updateSkipUI();
+            renderCourt();
+
+            const card = document.getElementById('drawn-card');
+            card.classList.add('card-spinning');
+            document.getElementById('card-hint').textContent = 'Girando a roleta...';
+
+            const totalTicks = 14;
+            let tick = 0;
+
+            const spinStep = () => {
+                tick++;
+                playSfx('tick');
+                if (tick < totalTicks) {
+                    const preview = pool[Math.floor(Math.random() * pool.length)];
+                    renderDrawnCard(preview, true);
+                    const delay = 55 + Math.pow(tick / totalTicks, 2) * 165;
+                    setTimeout(spinStep, delay);
+                } else {
+                    card.classList.remove('card-spinning');
+                    isSpinning = false;
+                    currentDrawn = chosen;
+                    seenPlayerIds.add(chosen.id);
+                    renderDrawnCard(chosen, false);
+                    document.getElementById('card-hint').textContent = 'Toque em uma posição brilhando na quadra para escalar.';
+                    updateSkipUI();
+                    renderCourt();
+                    playSfx('pick');
+                }
+            };
+
+            spinStep();
+        }
+
+        function renderDrawnCard(p, isPreview = false) {
+            const card = document.getElementById('drawn-card');
+            if (!isPreview) {
+                card.classList.remove('rarity-icon', 'rarity-elite', 'rarity-good', 'rarity-common', 'animate-reveal');
+                void card.offsetWidth;
+                card.classList.add(`rarity-${p.rarity}`, 'animate-reveal');
+            }
+
+            const rarityNames = { icon: 'Ícone Raro', elite: 'Elite', good: 'Bom', common: 'Comum' };
+            document.getElementById('card-rarity').textContent = rarityNames[p.rarity] || 'Comum';
+            document.getElementById('card-title-badge').textContent = p.title || '';
+            document.getElementById('card-ovr').textContent = p.ovr;
+            document.getElementById('card-name').textContent = p.name;
+
+            const posEl = document.getElementById('card-positions');
+            posEl.innerHTML = p.positions.map(pos =>
+                `<span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-bold text-amber-200">${ROLE_LABELS[pos]}</span>`
+            ).join('');
+        }
+
+        function renderCourt() {
+            const openRoles = getOpenRoles();
+            document.getElementById('draft-progress').textContent = `${5 - openRoles.length}/5`;
+
+            document.querySelectorAll('.slot-btn').forEach(btn => {
+                const role = btn.dataset.role;
+                const player = squad[role];
+                const label = btn.querySelector('.slot-player');
+                btn.classList.remove('compatible', 'opacity-45');
+
+                if (player) {
+                    label.innerHTML = `<span class="text-white">${player.name}</span> <span class="text-amber-300 font-sport ml-1">${player.ovr}</span>`;
+                    btn.disabled = true;
+                } else {
+                    label.textContent = 'Vaga aberta';
+                    const canFit = currentDrawn && currentDrawn.positions.includes(role);
+                    btn.disabled = !canFit;
+                    if (canFit) btn.classList.add('compatible');
+                    else btn.classList.add('opacity-45');
+                }
+            });
+        }
+
+        function assignToRole(role) {
+            if (!currentDrawn || squad[role]) return;
+            if (!currentDrawn.positions.includes(role)) return;
+            initAudio();
+            playSfx('pick');
+            squad[role] = { ...currentDrawn };
+            currentDrawn = null;
+            renderCourt();
+            if (getOpenRoles().length === 0) {
+                setTimeout(finishDraft, 320);
+            } else {
+                setTimeout(drawNextPlayer, 220);
+            }
+        }
+
+        async function finishDraft() {
+            profile.savedSquad = JSON.parse(JSON.stringify(squad));
+            await saveProfileCloud();
+            renderHub();
+            showScreen('screen-hub');
+            showToast('Time salvo! Agora convide um amigo para o duelo.');
+        }
+
+        function renderHub() {
+            const sq = profile.savedSquad || squad;
+            document.getElementById('saved-team-ovr').textContent = computeAverage(sq);
+            const list = document.getElementById('saved-squad-list');
+            list.innerHTML = ['GK', 'FIXO', 'ALA_E', 'ALA_D', 'PIVO'].map(role => {
+                const p = sq[role];
+                if (!p) return '';
+                return `
+                    <div class="rounded-2xl bg-black/60 border border-white/10 p-3 flex sm:flex-col items-center justify-between text-center gap-1">
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-amber-300 font-bold">${ROLE_LABELS[role]}</span>
+                        <span class="text-sm font-bold text-white truncate max-w-full">${p.name}</span>
+                        <span class="font-sport text-xl font-bold text-zinc-200">${p.ovr}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 6. FIREBASE AUTH, PROFILE & ONLINE ROOMS
+        // ============================================================
+        function getActiveFirebaseConfig() {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                return typeof __firebase_config === 'string'
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+            }
+            if (EXTERNAL_FIREBASE_CONFIG && EXTERNAL_FIREBASE_CONFIG.apiKey) {
+                return EXTERNAL_FIREBASE_CONFIG;
+            }
+            return null;
+        }
+
+        async function setupFirebase() {
+            if (user && db) return true;
+            if (firebaseReadyPromise) return firebaseReadyPromise;
+
+            firebaseReadyPromise = (async () => {
+                try {
+                    const firebaseConfig = getActiveFirebaseConfig();
+                    if (!firebaseConfig) {
+                        firebaseReadyPromise = null;
+                        return false;
+                    }
+
+                    if (!app) app = initializeApp(firebaseConfig);
+                    if (!db) db = getFirestore(app);
+                    if (!auth) auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        user = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        user = cred.user;
+                    }
+
+                    await loadProfileCloud();
+                    subscribeProfileCloud();
+                    return true;
+                } catch (err) {
+                    console.warn('Erro ao conectar online:', err);
+                    firebaseReadyPromise = null;
+                    return false;
+                }
+            })();
+
+            return firebaseReadyPromise;
+        }
+
+        function applyProfileData(data) {
+            if (!data) return;
+            profile.wins = data.wins || 0;
+            profile.losses = data.losses || 0;
+            profile.teamName = data.teamName || 'Bela Vista FC';
+            if (data.savedSquad) {
+                profile.savedSquad = typeof data.savedSquad === 'string'
+                    ? JSON.parse(data.savedSquad)
+                    : data.savedSquad;
+            }
+            updateProfileUI();
+            if (document.getElementById('screen-hub').classList.contains('flex')) {
+                renderHub();
+            }
+        }
+
+        async function loadProfileCloud() {
+            if (!user || !db) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'stats');
+                const snap = await getDoc(ref);
+                if (snap.exists()) {
+                    applyProfileData(snap.data());
+                }
+            } catch (e) {}
+        }
+
+        function subscribeProfileCloud() {
+            if (!user || !db) return;
+            if (profileUnsub) profileUnsub();
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'stats');
+                profileUnsub = onSnapshot(ref, (snap) => {
+                    if (snap.exists()) {
+                        applyProfileData(snap.data());
+                    }
+                }, (err) => {
+                    console.warn('Erro ao sincronizar perfil:', err);
+                });
+            } catch (e) {}
+        }
+
+        async function saveProfileCloud() {
+            if (!user || !db) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'stats');
+                await setDoc(ref, {
+                    wins: profile.wins,
+                    losses: profile.losses,
+                    teamName: profile.teamName,
+                    savedSquad: profile.savedSquad ? JSON.stringify(profile.savedSquad) : null,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {}
+        }
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        async function createOnlineRoom() {
+            if (!profile.savedSquad) {
+                showToast('Monte seu time primeiro!');
+                return;
+            }
+            const connected = await setupFirebase();
+            if (!connected || !user || !db) {
+                showToast('Modo online no GitHub requer configurar EXTERNAL_FIREBASE_CONFIG no código.');
+                return;
+            }
+
+            const code = generateRoomCode();
+            activeRoomCode = code;
+            activeRoleInRoom = 'host';
+            matchStartedForRoom = null;
+
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bv_v3_rooms', code);
+                await setDoc(ref, {
+                    code,
+                    hostId: user.uid,
+                    hostName: profile.teamName,
+                    hostSquad: JSON.stringify(profile.savedSquad),
+                    hostReady: false,
+                    guestId: null,
+                    guestName: null,
+                    guestSquad: null,
+                    guestReady: false,
+                    status: 'waiting',
+                    matchSeed: Math.floor(Math.random() * 999999)
+                });
+                subscribeRoom(code);
+                openLobbyUI(code);
+            } catch (err) {
+                console.error('Erro ao criar sala:', err);
+                showToast('Erro ao criar a sala online. Tente novamente!');
+            }
+        }
+
+        async function joinOnlineRoom() {
+            if (!profile.savedSquad) {
+                showToast('Monte seu time antes de entrar em uma sala!');
+                return;
+            }
+            const code = document.getElementById('input-room-code').value.trim().toUpperCase();
+            if (code.length < 4) {
+                showToast('Digite um código de sala válido.');
+                return;
+            }
+            showToast('Conectando à sala...');
+            const connected = await setupFirebase();
+            if (!connected || !user || !db) {
+                showToast('Modo online no GitHub requer configurar EXTERNAL_FIREBASE_CONFIG no código.');
+                return;
+            }
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bv_v3_rooms', code);
+                const snap = await getDoc(ref);
+                if (!snap.exists()) {
+                    showToast('Sala não encontrada. Confira o código!');
+                    return;
+                }
+                const roomData = snap.data();
+                if (roomData.hostId === user.uid) {
+                    showToast('Você já é o dono desta sala. Envie o código para seu amigo!');
+                    return;
+                }
+                if (roomData.guestId && roomData.guestId !== user.uid) {
+                    showToast('Esta sala já está ocupada. Peça outro código!');
+                    return;
+                }
+                activeRoomCode = code;
+                activeRoleInRoom = 'guest';
+                matchStartedForRoom = null;
+
+                await updateDoc(ref, {
+                    guestId: user.uid,
+                    guestName: profile.teamName,
+                    guestSquad: JSON.stringify(profile.savedSquad),
+                    guestReady: false
+                });
+                subscribeRoom(code);
+                openLobbyUI(code);
+            } catch (err) {
+                console.error('Erro ao entrar na sala:', err);
+                showToast('Erro ao entrar na sala. Confira o código e tente novamente!');
+            }
+        }
+
+        function openLobbyUI(code) {
+            document.getElementById('lobby-code').textContent = code;
+            document.getElementById('input-my-team-name').value = profile.teamName;
+            renderMiniSquad('lobby-my-players', profile.savedSquad);
+            document.getElementById('btn-ready').textContent = 'Estou Pronto';
+            showScreen('screen-lobby');
+        }
+
+        function renderMiniSquad(elId, sq) {
+            const el = document.getElementById(elId);
+            if (!sq) { el.innerHTML = '<div class="text-zinc-600">Sem jogadores ainda</div>'; return; }
+            el.innerHTML = ['GK', 'FIXO', 'ALA_E', 'ALA_D', 'PIVO'].map(r => {
+                const p = sq[r];
+                return p ? `<div class="flex justify-between py-1 border-b border-white/5"><span>${ROLE_LABELS[r]} • ${p.name}</span><span class="font-bold text-amber-300">${p.ovr}</span></div>` : '';
+            }).join('');
+        }
+
+        function subscribeRoom(code) {
+            if (roomUnsub) roomUnsub();
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bv_v3_rooms', code);
+            roomUnsub = onSnapshot(ref, (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+
+                const isHost = activeRoleInRoom === 'host';
+                const myReady = isHost ? data.hostReady : data.guestReady;
+                const oppName = isHost ? data.guestName : data.hostName;
+                const oppReady = isHost ? data.guestReady : data.hostReady;
+                const oppSquadRaw = isHost ? data.guestSquad : data.hostSquad;
+                const oppSquad = oppSquadRaw ? JSON.parse(oppSquadRaw) : null;
+
+                document.getElementById('lobby-my-status').textContent = myReady ? '✅ Pronto!' : 'Não pronto';
+                document.getElementById('lobby-my-status').className = `text-xs font-bold mb-3 ${myReady ? 'text-emerald-400' : 'text-zinc-400'}`;
+
+                if (oppName) {
+                    document.getElementById('lobby-opp-name').textContent = oppName;
+                    document.getElementById('lobby-opp-status').textContent = oppReady ? '✅ Pronto!' : 'Escolhendo nome / se preparando';
+                    document.getElementById('lobby-opp-status').className = `text-xs font-bold mb-3 ${oppReady ? 'text-emerald-400' : 'text-amber-300'}`;
+                    renderMiniSquad('lobby-opp-players', oppSquad);
+                    document.getElementById('lobby-status').textContent = (myReady && oppReady) ? 'Iniciando partida!' : 'Adversário na sala! Cliquem em "Estou Pronto".';
+                } else {
+                    document.getElementById('lobby-opp-name').textContent = 'Aguardando...';
+                    document.getElementById('lobby-opp-status').textContent = '--';
+                    document.getElementById('lobby-opp-players').innerHTML = '';
+                }
+
+                if (data.hostReady && data.guestReady && matchStartedForRoom !== code) {
+                    matchStartedForRoom = code;
+                    const hostSquad = data.hostSquad ? JSON.parse(data.hostSquad) : profile.savedSquad;
+                    const guestSquad = data.guestSquad ? JSON.parse(data.guestSquad) : profile.savedSquad;
+                    const hostTeam = { name: data.hostName || 'Time da sala', squad: hostSquad };
+                    const guestTeam = { name: data.guestName || 'Visitante', squad: guestSquad };
+                    startMatchSimulation(hostTeam, guestTeam, data.matchSeed || 12345, true, activeRoleInRoom);
+                }
+            }, (err) => {
+                console.error('Erro na sala:', err);
+            });
+        }
+
+        async function toggleReady() {
+            const nameInput = document.getElementById('input-my-team-name').value.trim() || 'Bela Vista FC';
+            profile.teamName = nameInput;
+            await saveProfileCloud();
+
+            if (!activeRoomCode || !user || !db) return;
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'bv_v3_rooms', activeRoomCode);
+            const fieldReady = activeRoleInRoom === 'host' ? 'hostReady' : 'guestReady';
+            const fieldName = activeRoleInRoom === 'host' ? 'hostName' : 'guestName';
+            await updateDoc(ref, {
+                [fieldReady]: true,
+                [fieldName]: nameInput
+            });
+            document.getElementById('btn-ready').textContent = 'Aguardando Adversário...';
+        }
+
+        // ============================================================
+        // 7. QUICK MATCH SIMULATION (2 x 10 MINUTES, GOAL ANIMATION)
+        // ============================================================
+        function seededRand(seedObj) {
+            seedObj.s = (seedObj.s * 1664525 + 1013904223) % 4294967296;
+            return seedObj.s / 4294967296;
+        }
+
+        function showGoalAnimation(scorerName, teamName) {
+            const overlay = document.getElementById('goal-overlay');
+            document.getElementById('goal-scorer-name').textContent = scorerName;
+            document.getElementById('goal-team-name').textContent = teamName;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            playSfx('goal');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }, 2150);
+        }
+
+        function startMatchSimulation(teamA, teamB, seedValue, isRankedOnline = false, onlineRole = null) {
+            showScreen('screen-match');
+            document.getElementById('match-end-actions').classList.add('hidden');
+            document.getElementById('match-team-a').textContent = teamA.name;
+            document.getElementById('match-team-b').textContent = teamB.name;
+            document.getElementById('match-score-a').textContent = '0';
+            document.getElementById('match-score-b').textContent = '0';
+            document.getElementById('match-feed').innerHTML = '';
+
+            let scoreA = 0, scoreB = 0;
+            let minute = 0;
+            const totalMinutes = 20; // 2x 10 minutes
+            const rng = { s: seedValue || Math.floor(Math.random() * 999999) };
+
+            const avgA = computeAverage(teamA.squad);
+            const avgB = computeAverage(teamB.squad);
+            const gkA = teamA.squad.GK?.ovr || 75;
+            const gkB = teamB.squad.GK?.ovr || 75;
+
+            const lineA = Object.values(teamA.squad).filter(p => p && !p.positions.every(pos => pos === 'GK'));
+            const lineB = Object.values(teamB.squad).filter(p => p && !p.positions.every(pos => pos === 'GK'));
+
+            // Weighted scorer pick: stronger cards finish much more often than weak cards
+            const pickScorer = (list) => {
+                if (!list.length) return { name: 'Craque', ovr: 75 };
+                const total = list.reduce((s, p) => s + Math.pow(Math.max(1, p.ovr - 55), 1.6), 0);
+                let roll = seededRand(rng) * total;
+                for (const p of list) {
+                    roll -= Math.pow(Math.max(1, p.ovr - 55), 1.6);
+                    if (roll <= 0) return p;
+                }
+                return list[0];
+            };
+
+            const addFeed = (txt, highlight = false) => {
+                const feed = document.getElementById('match-feed');
+                const div = document.createElement('div');
+                div.className = `px-3 py-2 rounded-xl ${highlight ? 'bg-amber-400/15 border border-amber-400/35 text-amber-200 font-bold' : 'bg-white/5 text-zinc-300'}`;
+                div.textContent = txt;
+                feed.prepend(div);
+            };
+
+            addFeed('Apita o árbitro! Começa o 1º tempo na Quadra Bela Vista.');
+
+            const tick = () => {
+                minute++;
+                const half = minute <= 10 ? 1 : 2;
+                const displayMin = half === 1 ? minute : minute - 10;
+                document.getElementById('match-half-label').textContent = `${half}º Tempo`;
+                document.getElementById('match-clock').textContent = `${String(displayMin).padStart(2, '0')}:00`;
+                document.getElementById('match-progress-bar').style.width = `${(minute / totalMinutes) * 100}%`;
+
+                if (minute === 11) {
+                    addFeed('Início do 2º tempo! Times voltando para a quadra.');
+                }
+
+                // More realistic and cleaner goal chances driven by player OVR vs opposing GK
+                const attackA = Math.max(0.03, Math.min(0.24, 0.08 + (avgA - gkB) * 0.0065 + (avgA - avgB) * 0.004));
+                const attackB = Math.max(0.03, Math.min(0.24, 0.08 + (avgB - gkA) * 0.0065 + (avgB - avgA) * 0.004));
+
+                const eventRoll = seededRand(rng);
+                if (eventRoll < attackA) {
+                    const shooter = pickScorer(lineA);
+                    const finishChance = Math.max(0.28, Math.min(0.88, 0.42 + (shooter.ovr - gkB) * 0.015));
+                    if (seededRand(rng) < finishChance) {
+                        scoreA++;
+                        document.getElementById('match-score-a').textContent = scoreA;
+                        addFeed(`⚽ ${minute}' GOOOL! ${shooter.name} marca para ${teamA.name}!`, true);
+                        showGoalAnimation(shooter.name, teamA.name);
+                    } else {
+                        addFeed(`${minute}' Boa defesa do goleiro de ${teamB.name} após chute de ${shooter.name}.`);
+                    }
+                } else if (eventRoll > 1 - attackB) {
+                    const shooter = pickScorer(lineB);
+                    const finishChance = Math.max(0.28, Math.min(0.88, 0.42 + (shooter.ovr - gkA) * 0.015));
+                    if (seededRand(rng) < finishChance) {
+                        scoreB++;
+                        document.getElementById('match-score-b').textContent = scoreB;
+                        addFeed(`⚽ ${minute}' GOOOL! ${shooter.name} marca para ${teamB.name}!`, true);
+                        showGoalAnimation(shooter.name, teamB.name);
+                    } else {
+                        addFeed(`${minute}' Goleiro de ${teamA.name} segura firme a finalização de ${shooter.name}.`);
+                    }
+                } else if (seededRand(rng) < 0.22) {
+                    const calmEvents = [
+                        `${minute}' Marcação firme no meio da quadra.`,
+                        `${minute}' Posse trabalhada com calma.`,
+                        `${minute}' Chute bloqueado pela defesa.`
+                    ];
+                    addFeed(calmEvents[Math.floor(seededRand(rng) * calmEvents.length)]);
+                }
+
+                if (minute < totalMinutes) {
+                    setTimeout(tick, 1100);
+                } else {
+                    finishMatch(scoreA, scoreB, teamA.name, teamB.name, addFeed, isRankedOnline, onlineRole);
+                }
+            };
+
+            setTimeout(tick, 800);
+        }
+
+        async function finishMatch(scoreA, scoreB, nameA, nameB, addFeed, isRankedOnline = false, onlineRole = null) {
+            if (scoreA > scoreB) {
+                if (isRankedOnline) {
+                    if (onlineRole === 'host') profile.wins++;
+                    else if (onlineRole === 'guest') profile.losses++;
+                    addFeed(`🏆 Fim de jogo! Vitória de ${nameA} (${scoreA} x ${scoreB})! ${onlineRole === 'host' ? '+1 vitória' : 'Você perdeu'}.`, true);
+                    await saveProfileCloud();
+                } else {
+                    addFeed(`🏆 Fim de jogo! Vitória de ${nameA} (${scoreA} x ${scoreB})! (Amistoso/Simulação não conta no perfil)`, true);
+                }
+                playSfx('win');
+            } else if (scoreB > scoreA) {
+                if (isRankedOnline) {
+                    if (onlineRole === 'guest') profile.wins++;
+                    else if (onlineRole === 'host') profile.losses++;
+                    addFeed(`Fim de jogo! ${nameB} venceu (${scoreA} x ${scoreB}). ${onlineRole === 'guest' ? '+1 vitória' : 'Você perdeu'}.`, true);
+                    await saveProfileCloud();
+                } else {
+                    addFeed(`Fim de jogo! ${nameB} venceu (${scoreA} x ${scoreB}). (Amistoso/Simulação não conta no perfil)`, true);
+                }
+            } else {
+                addFeed(`Fim de jogo! Empate (${scoreA} x ${scoreB}). Nada alterado no perfil.`, true);
+            }
+            updateProfileUI();
+            const actions = document.getElementById('match-end-actions');
+            actions.classList.remove('hidden');
+            actions.classList.add('flex');
+        }
+
+        function simulateQuickOpponent() {
+            if (!profile.savedSquad) {
+                showToast('Monte seu time primeiro!');
+                return;
+            }
+            // Generate random rival team
+            const buildRival = () => {
+                const pick = (role) => {
+                    const list = PLAYERS.filter(p => p.positions.includes(role));
+                    return list[Math.floor(Math.random() * list.length)];
+                };
+                return {
+                    GK: pick('GK'), FIXO: pick('FIXO'), ALA_E: pick('ALA_E'), ALA_D: pick('ALA_D'), PIVO: pick('PIVO')
+                };
+            };
+            startMatchSimulation(
+                { name: profile.teamName || 'Seu Time', squad: profile.savedSquad },
+                { name: 'Rival da Quadra', squad: buildRival() },
+                Math.floor(Math.random() * 999999),
+                false
+            );
+        }
+
+        // ============================================================
+        // 8. EVENT LISTENERS
+        // ============================================================
+        document.getElementById('btn-start').addEventListener('click', () => {
+            initAudio();
+            startNewDraft();
+        });
+
+        document.getElementById('btn-go-saved').addEventListener('click', () => {
+            initAudio();
+            renderHub();
+            showScreen('screen-hub');
+        });
+
+        document.getElementById('btn-home-nav').addEventListener('click', () => {
+            if (roomUnsub) { roomUnsub(); roomUnsub = null; }
+            showScreen('screen-home');
+        });
+
+        document.getElementById('btn-sound').addEventListener('click', (e) => {
+            soundOn = !soundOn;
+            e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+        });
+
+        document.getElementById('btn-skip').addEventListener('click', () => {
+            if (skipsLeft <= 0 || isSpinning) return;
+            initAudio();
+            playSfx('skip');
+            skipsLeft--;
+            updateSkipUI();
+            drawNextPlayer();
+        });
+
+        document.querySelectorAll('.slot-btn').forEach(btn => {
+            btn.addEventListener('click', () => assignToRole(btn.dataset.role));
+        });
+
+        document.getElementById('btn-redraft').addEventListener('click', startNewDraft);
+        document.getElementById('btn-create-room').addEventListener('click', createOnlineRoom);
+        document.getElementById('btn-join-room').addEventListener('click', joinOnlineRoom);
+        document.getElementById('btn-ready').addEventListener('click', toggleReady);
+        document.getElementById('btn-quick-bot').addEventListener('click', simulateQuickOpponent);
+
+        document.getElementById('btn-copy-code').addEventListener('click', () => {
+            const code = document.getElementById('lobby-code').textContent;
+            const temp = document.createElement('input');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Código ${code} copiado!`);
+        });
+
+        document.getElementById('btn-share-link').addEventListener('click', () => {
+            const url = activeRoomCode ? `${window.location.href.split('?')[0]}?sala=${activeRoomCode}` : window.location.href;
+            const temp = document.createElement('input');
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Link copiado! Mande para seu amigo.');
+        });
+
+        document.getElementById('btn-leave-lobby').addEventListener('click', () => {
+            if (roomUnsub) { roomUnsub(); roomUnsub = null; }
+            activeRoomCode = null;
+            renderHub();
+            showScreen('screen-hub');
+        });
+
+        document.getElementById('btn-back-hub').addEventListener('click', () => {
+            renderHub();
+            showScreen('screen-hub');
+        });
+
+        // Boot
+        window.addEventListener('load', () => {
+            createFloatingJerseys();
+            setupFirebase();
+            updateProfileUI();
+        });
+    </script>
+</body>
+</html>
